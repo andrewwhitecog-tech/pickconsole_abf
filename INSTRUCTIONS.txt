@@ -1,0 +1,148 @@
+================================================================
+  CONNECT TO YOUR HP Z4 MEDIA GALLERY FROM ANYWHERE
+  (Using Tailscale - no router config needed)
+================================================================
+
+WHAT THIS DOES:
+  Tailscale creates a private tunnel between your phone
+  and your Z4. No port forwarding. No messing with your
+  ASUS router. It just works.
+
+  Total time: ~10 minutes
+
+================================================================
+  STEP 1 OF 3:  SET UP YOUR PHONE  (2 minutes)
+================================================================
+
+  1. Open App Store (iPhone) or Play Store (Android)
+  2. Search: "Tailscale"
+  3. Install it
+  4. Open Tailscale
+  5. Tap "Sign in"
+  6. Pick Google, Microsoft, or GitHub (whatever you use)
+  7. Sign in
+  8. It will say "Connected" - you're done with the phone
+
+  IMPORTANT: Remember which account you signed in with!
+             You MUST use the same one on the Z4.
+
+================================================================
+  STEP 2 OF 3:  SET UP YOUR HP Z4  (5 minutes)
+================================================================
+
+  You need to be at the Z4 for this (or use remote desktop
+  if you already have that working).
+
+  OPTION A - EASY (run the script I made):
+  -------------------------------------------
+  1. Get the file "setup-z4-tailscale.ps1" onto your Z4
+     (download from this repo, USB stick, email it, whatever)
+  2. Right-click the Windows Start button
+  3. Click "Windows PowerShell (Admin)" or "Terminal (Admin)"
+  4. Type these two lines and press Enter after each:
+
+     Set-ExecutionPolicy Bypass -Scope Process -Force
+     cd <folder where you saved the script>
+     .\setup-z4-tailscale.ps1
+
+  5. A browser will pop up - sign in with the SAME account
+     as your phone
+  6. The script will show you a Tailscale IP (like 100.x.x.x)
+  7. Write that IP down
+
+  OPTION B - MANUAL (if the script scares you):
+  ------------------------------------------------
+  1. On the Z4, open a browser
+  2. Go to:  https://tailscale.com/download/windows
+  3. Click "Download Tailscale for Windows"
+  4. Run the installer, click Next/Install/Finish
+  5. Tailscale icon appears in your system tray (bottom right)
+  6. Click it -> "Log in"
+  7. Sign in with the SAME account as your phone
+  8. Click the Tailscale tray icon again
+  9. You'll see your machine name and an IP like 100.x.x.x
+  10. Write that IP down
+
+================================================================
+  STEP 3 OF 3:  CONNECT FROM YOUR PHONE  (30 seconds)
+================================================================
+
+  1. Make sure Tailscale is ON on your phone
+     (open the app, toggle should be green/on)
+
+  2. Open your phone browser (Safari, Chrome, whatever)
+
+  3. Type this in the address bar:
+
+     http://100.x.x.x:8790/
+
+     (replace 100.x.x.x with the IP from Step 2)
+
+  4. Your media gallery should load!
+
+================================================================
+  THAT'S IT. YOU'RE DONE.
+================================================================
+
+  From now on:
+  - Tailscale runs in the background on both devices
+  - Whenever you want your media gallery, just open
+    http://100.x.x.x:8790/ on your phone
+  - Works from anywhere (home, mobile data, coffee shop)
+  - It's encrypted and private (only YOUR devices)
+  - Free for personal use (up to 100 devices)
+
+================================================================
+  TROUBLESHOOTING
+================================================================
+
+  "Page won't load"
+  -> Is Tailscale ON on your phone? Open the app and check.
+  -> Is the Z4 turned on and connected to internet?
+  -> Open Tailscale app on phone - does it show your Z4
+     as "Connected"?
+
+  "I forgot the 100.x.x.x IP"
+  -> Open Tailscale app on your phone
+  -> It lists your devices with their IPs
+  -> Or on the Z4: click the Tailscale tray icon
+
+  "Tailscale says devices aren't on same network"
+  -> You used DIFFERENT accounts on phone vs Z4
+  -> Sign out and sign back in with the SAME account on both
+
+  "Media gallery loads but is slow"
+  -> Normal on mobile data - it's going through the internet
+  -> Try on WiFi for better speed
+  -> Tailscale uses direct connections when possible
+
+  "I want to also access from my laptop"
+  -> Install Tailscale on the laptop too
+  -> Same account, same http://100.x.x.x:8790/ address
+
+================================================================
+  ALTERNATIVE: ASUS ROUTER VPN (harder but no extra software)
+================================================================
+
+  If you'd rather use your ASUS router's built-in VPN:
+
+  ON YOUR PHONE (ASUS Router App):
+  1. Open ASUS Router app
+  2. Tap Settings (gear icon)
+  3. Tap "VPN" -> "VPN Server"
+  4. Enable "OpenVPN" (or "WireGuard" if available)
+  5. Tap "Export" to save the .ovpn config file
+  6. Note your DDNS address:
+     Settings -> WAN -> DDNS -> enable it
+     Your address will be: yourname.asuscomm.com
+
+  ON YOUR PHONE (OpenVPN App):
+  1. Install "OpenVPN Connect" from App Store / Play Store
+  2. Import the .ovpn file you exported
+  3. Connect to the VPN
+  4. Now go to http://192.168.50.70:8790/
+
+  This method is harder and requires your router to have
+  VPN server capability. Tailscale (above) is way easier.
+
+================================================================
